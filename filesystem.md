@@ -327,6 +327,23 @@ If you would like to modify the host for URLs generated using the `Storage` faca
 ],
 ```
 
+If you are using the `s3` driver and your bucket is served through a CDN such as CloudFront, set the `AWS_URL` environment variable so `Storage::url` uses your distribution's URL:
+
+```ini
+AWS_URL=https://d111111abcdef8.cloudfront.net
+```
+
+If you also plan to generate temporary signed URLs through that distribution, add a `temporary_url` option to your disk's configuration array:
+
+```php
+'s3' => [
+    'driver' => 's3',
+    // ...
+    'url' => env('AWS_URL'),
+    'temporary_url' => env('AWS_URL'),
+],
+```
+
 <a name="temporary-urls"></a>
 ### Temporary URLs
 
